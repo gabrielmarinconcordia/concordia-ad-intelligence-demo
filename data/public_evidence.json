@@ -1,0 +1,191 @@
+{
+ "bundle": "publico-sintetico",
+ "public": true,
+ "cut": "2026-11-30",
+ "label": "Benchmark de demostración SINTÉTICO: cifras y productos ilustrativos, no datos comerciales reales.",
+ "format_benchmark": {
+  "label": "Benchmark sintético de formatos (ilustrativo)",
+  "source": "sintético",
+  "epistemic": "sintetico",
+  "rows": {
+   "video": {
+    "ads": 120,
+    "spend_mxn": 60000,
+    "sales_attributed": 3
+   },
+   "carrusel": {
+    "ads": 20,
+    "spend_mxn": 8000,
+    "sales_attributed": 0
+   },
+   "imagen": {
+    "ads": 40,
+    "spend_mxn": 15000,
+    "sales_attributed": 0
+   }
+  },
+  "caveat": "Inversión, cobertura y productos distintos por formato: asociación descriptiva, no superioridad causal."
+ },
+ "products": [
+  {
+   "id": "demo-campestre",
+   "name": "Desarrollo demostrativo · Campestre",
+   "region": "Baja California (ilustrativo)",
+   "epistemic": "sintetico",
+   "palette": "campestre",
+   "facts": [
+    {
+     "id": "F-ubic",
+     "text": "Ubicación oficial disponible por mensaje",
+     "field": "location.available",
+     "value": true,
+     "unit": null,
+     "currency": null,
+     "source": "benchmark de demostración sintético",
+     "epistemic": "sintetico",
+     "valid_to": "2027-01-31",
+     "official_for_demo": true
+    },
+    {
+     "id": "F-serv",
+     "text": "Servicios en etapa: consultar estado vigente",
+     "field": "services.status",
+     "value": "consultar",
+     "unit": null,
+     "currency": null,
+     "source": "benchmark de demostración sintético",
+     "epistemic": "sintetico",
+     "valid_to": "2027-01-31",
+     "official_for_demo": true
+    }
+   ],
+   "assets": [],
+   "history": {
+    "label": "Historial sintético de demostración",
+    "source": "sintético",
+    "epistemic": "sintetico",
+    "cut": "2026-11-01 a 2026-11-30",
+    "window_days": 30,
+    "spend_mxn": 6000,
+    "currency": "MXN",
+    "grain": "campaña (sintética)",
+    "leads": 70,
+    "appointments": 10,
+    "attended": 4,
+    "sales_attributed": 1,
+    "attribution_quality": "probable (sintética)"
+   },
+   "signals": {
+    "ubicacion": {
+     "count": 3,
+     "n": 7,
+     "kind": "preguntas explícitas (sintético)"
+    },
+    "topografia": {
+     "count": 1,
+     "n": 7,
+     "kind": "pregunta explícita (sintético)"
+    },
+    "forma_pago": {
+     "count": 2,
+     "n": 7,
+     "kind": "preguntas explícitas (sintético)"
+    },
+    "patrimonio": {
+     "count": 1,
+     "n": 7,
+     "kind": "mención explícita (sintético)"
+    }
+   },
+   "loss_reasons": {
+    "ubicacion": 2,
+    "aun_no_decide": 1
+   },
+   "short": "el Desarrollo Campestre (demo)"
+  },
+  {
+   "id": "demo-costa",
+   "name": "Desarrollo demostrativo · Costa",
+   "region": "Costa del Pacífico (ilustrativo)",
+   "epistemic": "sintetico",
+   "palette": "costa",
+   "facts": [
+    {
+     "id": "F-topo",
+     "text": "Lotes con pendiente moderada, revisión en sitio",
+     "field": "topography",
+     "value": "pendiente moderada",
+     "unit": null,
+     "currency": null,
+     "source": "benchmark de demostración sintético",
+     "epistemic": "sintetico",
+     "valid_to": "2027-01-31",
+     "official_for_demo": true
+    },
+    {
+     "id": "F-eng",
+     "text": "Enganche desde USD 1,500",
+     "field": "offer.down_payment",
+     "value": 1500,
+     "unit": null,
+     "currency": "USD",
+     "source": "benchmark de demostración sintético",
+     "epistemic": "sintetico",
+     "valid_to": "2027-01-31",
+     "official_for_demo": true
+    }
+   ],
+   "assets": [],
+   "history": {
+    "label": "Historial sintético de demostración",
+    "source": "sintético",
+    "epistemic": "sintetico",
+    "cut": "2026-11-01 a 2026-11-30",
+    "window_days": 30,
+    "spend_mxn": 12000,
+    "currency": "MXN",
+    "grain": "campaña (sintética)",
+    "leads": 110,
+    "appointments": 9,
+    "attended": 3,
+    "sales_attributed": 0,
+    "attribution_quality": "desconocida (sintética)"
+   },
+   "signals": {
+    "topografia": {
+     "count": 4,
+     "n": 9,
+     "kind": "preguntas explícitas (sintético)"
+    },
+    "forma_pago": {
+     "count": 3,
+     "n": 9,
+     "kind": "preguntas explícitas (sintético)"
+    },
+    "ubicacion": {
+     "count": 1,
+     "n": 9,
+     "kind": "pregunta explícita (sintético)"
+    }
+   },
+   "loss_reasons": {
+    "topografia": 2
+   },
+   "short": "el Desarrollo Costa (demo)"
+  },
+  {
+   "id": "demo-nuevo",
+   "name": "Desarrollo demostrativo · Lanzamiento sin historial",
+   "region": "Ilustrativo",
+   "epistemic": "sintetico",
+   "palette": "urbano",
+   "facts": [],
+   "assets": [],
+   "history": null,
+   "signals": {},
+   "loss_reasons": {},
+   "benchmark_ref": "demo-campestre",
+   "short": "este nuevo desarrollo (demo)"
+  }
+ ]
+}
