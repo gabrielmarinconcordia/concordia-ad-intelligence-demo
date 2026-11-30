@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>preview</title>
+<style>body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:8px;padding:8px} img{width:540px;height:auto}</style></head>
+<body><script src="../js/zip.js"></script><script src="../js/engine.js"></script><script src="../js/render.js"></script>
+<script>
+fetch('../data/public_evidence.json').then(r=>r.json()).then(function(b){
+  var q=new URLSearchParams(location.search), pid=q.get('p')||'demo-campestre', fmt=q.get('f')||'auto', ang=q.get('a')||'auto';
+  var pr=AAI.engine.propose(b,pid,{format:fmt,angle:ang,today:'2026-11-30'});
+  return AAI.render.renderPackage(pr,11).then(function(ps){ps.forEach(function(p){var i=new Image();i.src=p.url;document.body.appendChild(i);});document.body.setAttribute('data-done','1');});
+});
+</script></body></html>

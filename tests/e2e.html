@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>AAI e2e</title>
+<style>body{margin:0;font:12px monospace} iframe{width:1280px;height:2400px;border:0;display:block} pre{white-space:pre-wrap}</style></head>
+<body><pre id="out">e2e…</pre><iframe id="app" src="../index.html"></iframe>
+<script>
+(function () {
+  var out = document.getElementById('out'), steps = [];
+  function log(k, v) { steps.push({ step: k, value: v }); }
+  function waitFor(fn, ms) { var t0 = Date.now(); return new Promise(function (res, rej) { (function poll() { var v; try { v = fn(); } catch (e) {} if (v) return res(v); if (Date.now() - t0 > ms) return rej(new Error('timeout')); setTimeout(poll, 50); })(); }); }
+  var sink = new URLSearchParams(location.search).get('sink');
+  function post(o) { if (sink) fetch('/__test_result/' + encodeURIComponent(sink), { method: 'POST', body: JSON.stringify(o) }); }
+  var f = document.getElementById('app');
+  f.addEventListener('load', function () {
+    var w = f.contentWindow, d = f.contentDocument, first;
+    waitFor(function () { return d.getElementById('product').options.length; }, 8000).then(function (n) {
+      log('productos', n); log('publicar_deshabilitado', Array.prototype.some.call(d.querySelectorAll('button'), function (b) { return /Publicar/.test(b.textContent) && b.disabled; }));
+      d.getElementById('generate').click();
+      return waitFor(function () { return d.documentElement.getAttribute('data-last-result'); }, 15000);
+    }).then(function (id) {
+      first = id; var st = w.AAI.app.state;
+      log('propuesta', id); log('estado', st.current.record.status); log('gate', st.current.gate.result);
+      log('piezas', st.pieces.map(function (p) { return { name: p.name, w: p.width, h: p.height, bytes: p.bytes, sha: p.sha256.slice(0, 12) }; }));
+      log('presupuesto_base_mxn', st.current.budget.primary.scenarios.base.total_mxn); log('presupuesto_estado', st.current.budget.primary.status);
+      log('copy', st.current.copy.headline); log('justificaciones', Object.keys(st.current.justification));
+      d.getElementById('approve').click(); log('decision', d.getElementById('decision-line').textContent.slice(0, 60));
+      d.documentElement.removeAttribute('data-last-result'); d.getElementById('regenerate').click();
+      return waitFor(function () { return d.documentElement.getAttribute('data-last-result'); }, 15000);
+    }).then(function (id2) {
+      var st = w.AAI.app.state; log('regenerada', id2); log('nueva_version', st.current.record.version); log('id_distinto', id2 !== first);
+      log('decision_invalidada', st.current.record.decision === null);
+      var sel = d.getElementById('product'); sel.selectedIndex = sel.options.length - 1; d.getElementById('cfg-days').value = '14';
+      d.documentElement.removeAttribute('data-last-result'); d.getElementById('generate').click();
+      return waitFor(function () { return d.documentElement.getAttribute('data-last-result'); }, 15000);
+    }).then(function () {
+      var st = w.AAI.app.state; log('otro_producto', st.current.product.id); log('provisional', st.current.budget.primary.provisional);
+      log('base_14d', st.current.budget.primary.scenarios.base.total_mxn);
+      window.__E2E__ = { ok: true, steps: steps }; out.textContent = JSON.stringify(window.__E2E__, null, 1); document.body.setAttribute('data-done', '1'); post(window.__E2E__);
+    }).catch(function (e) { window.__E2E__ = { ok: false, error: String(e), steps: steps }; out.textContent = JSON.stringify(window.__E2E__, null, 1); post(window.__E2E__); });
+  });
+})();
+</script></body></html>
