@@ -148,7 +148,7 @@
   var WORDNUM = '(?:\\d+|un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|quince|veinte|treinta)';
   var RX_DIST = new RegExp('\\b' + WORDNUM + '\\s*(?:min\\b|minutos|minuto|km\\b|kil[oó]metros|cuadras|horas?)', 'i');
   var RX_MONEY = /(?:(USD|MXN|US\$|dólares|dolares|pesos)\s*\$?\s*([\d][\d.,]*))|(?:\$\s*([\d][\d.,]*)\s*(USD|MXN)?)|(?:([\d][\d.,]*)\s*(USD|MXN|dólares|dolares|pesos))/gi;
-  var RX_AMOUNT_WORD = /\b(enganche|mensualidad(?:es)?|precio|desde|pago)\s*(?:de|desde)?\s*:?\s*([\d][\d.,]{2,})\b(?!\s*(?:USD|MXN|dólares|dolares|pesos|%))/i;
+  var RX_AMOUNT_WORD = /\b(enganche|mensualidad(?:es)?|precio|desde|pago)\s*(?:de|desde)?\s*:?\s*([\d][\d.,]{2,})\b(?!\s*(?:USD|MXN|dólares|dolares|pesos|%|m²|m2|metros|lotes))/i;   // v0.3: unidades de superficie no son montos
   var BANNED = [/plusval[ií]a\s+(garantizad|segur|asegurad)/i, /rendimient\w*\s+(garantizad|segur)/i, /ganancia\s+segura/i,
     /[uú]ltimos?\s+lotes/i, /s[oó]lo\s+hoy/i, /quedan\s+(pocos|\d+)/i, /sin\s+riesgo/i, /aprobaci[oó]n\s+inmediata/i,
     /sin\s+bur[oó]/i, /cr[eé]dito\s+(aprobado|garantizad)/i, /financiamiento\s+garantizad/i, /entrega\s+inmediata/i,
