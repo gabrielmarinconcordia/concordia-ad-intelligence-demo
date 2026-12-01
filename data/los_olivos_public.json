@@ -1,0 +1,139 @@
+{
+ "name": "Residencial Los Olivos",
+ "source_url": "https://experience.viveenlabaja.mx/subdivision/18",
+ "brochure_url": "https://grupoconcordia.info/gcexperience/Catalogos/Olivos_Brochure.pdf",
+ "retrieved_at": "2026-12-01T00:49:00Z",
+ "as_of": "2026-11-30",
+ "status": "VERIFICADO_LECTURA_PUBLICA",
+ "method": "Navegación con clics reales en Resumen, Plano, Vista 360°, Catálogo y galería; sólo lectura (sin sesión, formularios ni apartados).",
+ "facts": [
+  {
+   "id": "P-ubic",
+   "field": "location.city",
+   "value": "Tijuana, B.C.",
+   "text": "Tijuana, B.C.",
+   "source": "Catálogo PDF pág. 3 (pin «TIJUANA») y Resumen («Baja California»)",
+   "observed_at": "2026-12-01T00:50Z",
+   "usable_in_ads": true
+  },
+  {
+   "id": "P-serv",
+   "field": "services.list",
+   "value": [
+    "alumbrado público",
+    "áreas verdes"
+   ],
+   "text": "Con alumbrado público y áreas verdes",
+   "source": "Resumen (Servicios/Amenidades) y Catálogo pág. 4: presentes en ambas fuentes",
+   "observed_at": "2026-12-01T00:50Z",
+   "usable_in_ads": true
+  },
+  {
+   "id": "P-lote",
+   "field": "lots.size_from",
+   "value": 120,
+   "unit": "m²",
+   "text": "Lotes desde 120 m²",
+   "source": "Catálogo PDF pág. 4 («DESDE 120 m²»)",
+   "observed_at": "2026-12-01T00:50Z",
+   "usable_in_ads": true
+  },
+  {
+   "id": "P-tipo",
+   "field": "product.type",
+   "value": "urbano",
+   "text": "Desarrollo de terrenos urbano",
+   "source": "Resumen («desarrollo de terrenos en la zona urbano de Baja California»)",
+   "observed_at": "2026-12-01T00:49Z",
+   "usable_in_ads": true
+  }
+ ],
+ "excluded": [
+  {
+   "claim": "Electrificación",
+   "reason": "aparece en la web pero no en el catálogo; se omite hasta confirmar"
+  },
+  {
+   "claim": "Caseta de vigilancia",
+   "reason": "aparece en el catálogo pero no en la web"
+  },
+  {
+   "claim": "Entrega inmediata",
+   "reason": "la web la indica sólo en algunos lotes (excepto M1 y M63 a M70) y el plano muestra lotes disponibles en manzanas exceptuadas; no se generaliza"
+  },
+  {
+   "claim": "Precio, enganche, mensualidad, plazo o financiamiento",
+   "reason": "no publicados; el catálogo sólo dice «al mejor precio» sin cifras"
+  },
+  {
+   "claim": "Plusvalía",
+   "reason": "afirmación del catálogo sin sustento; prohibida como promesa"
+  },
+  {
+   "claim": "Disponibilidad de lotes",
+   "reason": "dinámica y sin fecha de corte visible; el anuncio invita a consultar disponibilidad vigente"
+  },
+  {
+   "claim": "Video principal del sitio",
+   "reason": "video de marca con escenas no específicas de Los Olivos"
+  }
+ ],
+ "availability_legend": {
+  "labels": [
+   "Disponible",
+   "Vendido/Bloqueado",
+   "Reubicación"
+  ],
+  "note": "Conteo de colores del plano no es inventario oficial; no se anuncia disponibilidad."
+ },
+ "media": [
+  {
+   "id": "M-f",
+   "url": "https://doshvy2yy58i4.cloudfront.net/ravens/54794/758761/tile-HSXwfIiF3kh8slzPZOzaPtsHACb06vL6_f.jpg?t=1774051281",
+   "kind": "aérea real",
+   "w": 3600,
+   "h": 3600,
+   "people": false,
+   "usable_in_ads": true,
+   "focus": 0.62,
+   "credit": "Fotografía aérea oficial · Vive la Baja (recorrido 360 público de Los Olivos)",
+   "rights": "Autorizado por el usuario (Grupo Concordia) el 2026-11-30 para la demo pública; licencia formal no publicada en el sitio"
+  },
+  {
+   "id": "M-d",
+   "url": "https://doshvy2yy58i4.cloudfront.net/ravens/54794/758761/tile-HSXwfIiF3kh8slzPZOzaPtsHACb06vL6_d.jpg?t=1774051300",
+   "kind": "aérea cenital real",
+   "w": 3600,
+   "h": 3600,
+   "people": false,
+   "usable_in_ads": true,
+   "focus": 0.5,
+   "credit": "Fotografía aérea oficial · Vive la Baja (recorrido 360 público de Los Olivos)",
+   "rights": "Autorizado por el usuario (Grupo Concordia) el 2026-11-30 para la demo pública"
+  },
+  {
+   "id": "M-l",
+   "url": "https://doshvy2yy58i4.cloudfront.net/ravens/54794/758761/tile-HSXwfIiF3kh8slzPZOzaPtsHACb06vL6_l.jpg?t=1774051282",
+   "kind": "aérea real",
+   "w": 3600,
+   "h": 3600,
+   "people": false,
+   "usable_in_ads": true,
+   "focus": 0.62,
+   "credit": "Fotografía aérea oficial · Vive la Baja (recorrido 360 público de Los Olivos)",
+   "rights": "Autorizado por el usuario (Grupo Concordia) el 2026-11-30 para la demo pública"
+  },
+  {
+   "id": "M-r",
+   "url": "https://doshvy2yy58i4.cloudfront.net/ravens/54794/758761/tile-HSXwfIiF3kh8slzPZOzaPtsHACb06vL6_r.jpg?t=1774051290",
+   "kind": "aérea real",
+   "w": 3600,
+   "h": 3600,
+   "people": false,
+   "usable_in_ads": true,
+   "focus": 0.62,
+   "credit": "Fotografía aérea oficial · Vive la Baja (recorrido 360 público de Los Olivos)",
+   "rights": "Autorizado por el usuario (Grupo Concordia) el 2026-11-30 para la demo pública"
+  }
+ ]
+}

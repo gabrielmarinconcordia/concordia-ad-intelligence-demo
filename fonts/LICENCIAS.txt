@@ -1,0 +1,2 @@
+Fuentes de la interfaz: Inter y Geist, ambas bajo SIL Open Font License 1.1 (https://openfontlicense.org).
+Se cargan desde la distribución pública @fontsource-variable (v5.2.5) en cdn.jsdelivr.net; este repositorio no redistribuye archivos de fuente.

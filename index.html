@@ -3,135 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data: https:; media-src 'self' blob:; style-src 'self'; font-src https://cdn.jsdelivr.net; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Concordia · Ad Intelligence</title>
+<title>Concordia Ad Intelligence</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="top">
-  <div class="brand">Concordia · Autonomous Ad Intelligence <span class="ver">| v1.0</span></div>
-  <p class="legend">Generación de propuestas publicitarias con la evidencia disponible. Presupuesto estimado. Publicación y gasto deshabilitados.</p>
+<div class="wrap">
+<header>
+  <h1 class="title">Concordia Ad Intelligence · v1.1 <span class="muted">| Demo de inteligencia comercial</span></h1>
+  <p class="legend">Datos públicos del desarrollo. Aprendizaje comercial simulado. Sin publicación ni gasto. <span id="mode-line">Motor de reglas y simulación; sin IA generativa en esta versión pública.</span></p>
 </header>
 
 <main>
-  <section class="controls" aria-label="Generar propuesta">
-    <label class="field">
-      <span>Desarrollo</span>
-      <select id="product"></select>
+  <section class="start" aria-label="Generar">
+    <label class="field">Desarrollo
+      <select id="product"><option value="los-olivos">Residencial Los Olivos</option></select>
     </label>
     <button id="generate" class="primary" type="button">Generar anuncio</button>
-    <details class="settings">
-      <summary>Ajustes</summary>
-      <div class="grid">
-        <label>Días de prueba <input id="cfg-days" type="number" min="1" max="60" value="7"></label>
-        <label>Ángulo
-          <select id="cfg-angle">
-            <option value="auto">Automático (por evidencia)</option>
-            <option value="compatibilidad_geografica">Compatibilidad geográfica</option>
-            <option value="topografia">Topografía</option>
-            <option value="viabilidad_economica">Viabilidad económica</option>
-            <option value="patrimonio">Patrimonio</option>
-          </select></label>
-        <label>Formato
-          <select id="cfg-format"><option value="auto">Automático</option><option value="imagen">Imagen</option><option value="carrusel">Carrusel</option></select></label>
-        <label>Factor conservador <input id="cfg-f-cons" type="number" step="0.05" min="0.1" value="0.75"></label>
-        <label>Factor ampliado <input id="cfg-f-amp" type="number" step="0.05" min="0.1" value="1.5"></label>
-      </div>
-    </details>
-    <div class="progress" aria-live="polite">
-      <div class="bar"><div id="bar-fill"></div></div>
-      <div id="progress-text" class="muted">Selecciona un desarrollo y presiona Generar anuncio.</div>
-    </div>
   </section>
+  <div class="progress" aria-live="polite"><div class="bar"><i id="bar"></i></div><span id="progress">Listo para generar una propuesta.</span></div>
 
   <section id="result" class="result" hidden>
-    <div class="preview">
-      <div class="status-line"><span id="status-badge" class="badge">Pendiente de aprobación</span><span id="gate-badge" class="badge"></span><span id="version-line" class="muted small"></span></div>
-      <div id="pieces" class="pieces"></div>
-      <p class="muted small" id="piece-meta"></p>
+    <div>
+      <div class="stage">
+        <div id="viewer"></div>
+        <div class="thumbs" id="thumbs" role="group" aria-label="Piezas de la propuesta"></div>
+      </div>
+      <p class="xs muted" id="visual-note"></p>
     </div>
-
     <div class="side">
-      <div class="card">
-        <h2>Copy <span class="muted small">editable</span></h2>
-        <label class="field"><span>Titular</span><input id="copy-headline" maxlength="90"></label>
-        <label class="field"><span>Texto</span><textarea id="copy-body" rows="3" maxlength="300"></textarea></label>
-        <label class="field"><span>Llamado a la acción</span><input id="copy-cta" maxlength="40"></label>
-        <div id="copy-cards"></div>
-        <button id="apply-edit" type="button" class="ghost" disabled>Aplicar cambios (nueva versión)</button>
-        <p class="muted small" id="gate-reasons"></p>
+      <div>
+        <span class="status"><i class="dot" id="status-dot"></i><span id="status">Pendiente de aprobación · Sin gasto</span></span>
+        <h2 id="proposal-title" style="margin-top:8px;font-size:var(--text-2xl)"></h2>
       </div>
-
-      <div class="card">
-        <h2>Presupuesto propuesto</h2>
-        <div id="budget"></div>
+      <div class="block">
+        <h2>Copy</h2>
+        <textarea id="copy" rows="6" aria-label="Copy de publicación"></textarea>
+        <p class="xs muted" id="copy-note"></p>
       </div>
-
+      <div class="block">
+        <h2>Inversión recomendada</h2>
+        <div class="money" id="budget-total"></div>
+        <dl class="kv" id="budget-kv"></dl>
+      </div>
+      <div class="block">
+        <h2>Audiencia y destino</h2>
+        <dl class="kv" id="targeting"></dl>
+      </div>
       <div class="actions">
-        <button id="regenerate" type="button">Regenerar</button>
-        <button id="download" type="button">Descargar paquete</button>
-        <button id="approve" type="button" class="ok">Aprobar (local)</button>
-        <button id="reject" type="button" class="warn">Rechazar (local)</button>
-        <button type="button" disabled title="Publicación deshabilitada permanentemente en v1.0">Publicar · deshabilitado</button>
+        <button id="download" type="button">Descargar propuesta</button>
+        <button id="regenerate" type="button">Generar otra propuesta</button>
+        <button id="approve" type="button">Registrar aprobación simulada</button>
       </div>
-      <p class="muted small" id="decision-line"></p>
-    </div>
-
-    <div class="why">
-      <h2>Por qué esta propuesta</h2>
-      <div class="why-grid">
-        <details open><summary>Copy</summary><div id="why-copy"></div></details>
-        <details open><summary>Multimedia</summary><div id="why-media"></div></details>
-        <details open><summary>Presupuesto</summary><div id="why-budget"></div></details>
-      </div>
-      <details class="evidence"><summary>Evidencia y brechas</summary><div id="evidence"></div></details>
-      <details class="evidence"><summary>Historial de versiones (este navegador)</summary><div id="history"></div></details>
+      <p class="xs muted" id="decision-line">La aprobación es simulada: no publica, no gasta y se invalida si la propuesta cambia.</p>
     </div>
   </section>
 
-  <section class="scope">
-    <details>
-      <summary>Alcance v1.0 y evolución</summary>
-      <div class="scope-grid">
-        <div>
-          <h3>Hoy (v1.0)</h3>
-          <ul>
-            <li>Propuesta completa en el navegador: ángulo, formato, copy, pieza PNG real, presupuesto estimado y justificación.</li>
-            <li>Motor de <strong>reglas basadas en evidencia</strong>; no usa un modelo de lenguaje en esta versión pública.</li>
-            <li>Filtro de calidad: bloquea montos, distancias o promesas sin respaldo vigente.</li>
-            <li>Aprobación sólo local y simulada; publicación y gasto deshabilitados.</li>
-          </ul>
-          <h3>Limitaciones</h3>
-          <ul id="limitations">
-            <li>Datos de esta versión pública: benchmark sintético etiquetado, no cifras comerciales reales.</li>
-            <li>Sin video: no hay renderer de video validado.</li>
-            <li>Gráfica conceptual original, no fotografías del desarrollo.</li>
-            <li>Cumplimiento de política publicitaria de vivienda no verificado contra la política vigente.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Evolución propuesta <span class="muted small">(orden y contenido sujetos a evidencia y autorización; no son fechas comprometidas)</span></h3>
-          <ol class="evo">
-            <li><strong>v1.1</strong> Mayor trazabilidad y evidencia comercial: OmniCanal, atribución, ficha oficial, activos autorizados.</li>
-            <li><strong>v1.2</strong> Inteligencia multimedia y creativa avanzada: video real con proveedor autorizado y validado; conocimiento del especialista creativo.</li>
-            <li><strong>v1.3</strong> Experimentación controlada y publicación en Meta sólo tras autorizar contenido, presupuesto y cuenta.</li>
-            <li><strong>v2.0</strong> Aprendizaje causal y económico, optimización adaptativa, integración 4X/Carbo.</li>
-          </ol>
-        </div>
-      </div>
-    </details>
+  <section id="why" hidden>
+    <h2 style="margin-top:28px;font-size:var(--text-xl)">Por qué esta propuesta</h2>
+    <div class="reasons">
+      <div><b>Copy</b><span id="r-copy"></span></div>
+      <div><b>Multimedia</b><span id="r-media"></span></div>
+      <div><b>Audiencia</b><span id="r-aud"></span></div>
+      <div><b>Presupuesto</b><span id="r-budget"></span></div>
+    </div>
+    <p class="uncertainty" id="uncertainty"></p>
   </section>
+
+  <details class="panel">
+    <summary>Qué toma en cuenta la inteligencia</summary>
+    <div class="sources" id="sources"></div>
+  </details>
+
+  <details class="panel">
+    <summary>Alcance y evolución</summary>
+    <div class="roadmap">
+      <div><b>v1.0</b><br>Propuestas con copy, multimedia, inversión estimada, justificación y descarga, sin publicación.</div>
+      <div><b>v1.1 · hoy</b><br>Inteligencia orientada a ventas con simulación funcional de compradores, oferta y anuncio; Los Olivos con información pública; audiencia e inversión recomendadas.</div>
+      <div><b>v1.2 · propuesta</b><br>Conectar AuditorIA, OmniCanal/precalificación, conversación con vendedor, oferta/inventario y ventas/costos; IA generativa y producción multimedia real.</div>
+      <div><b>v1.3 · propuesta</b><br>Experimentar y ejecutar campañas sólo con autorizaciones comerciales.</div>
+      <div><b>v2.0 · propuesta</b><br>Aprendizaje causal y económico, optimización incremental e integración 4X/Carbo.</div>
+    </div>
+    <p class="xs muted">Versiones propuestas, sin fechas comprometidas.</p>
+  </details>
 </main>
 
 <footer>
-  <span id="footer-versions">Demo v1.0 · AAI técnico v0.2</span> ·
-  <span id="footer-mode">Modo: reglas deterministas (sin LLM)</span> ·
-  <span id="footer-data"></span>
+  Demo v1.1 · técnico AAI v0.3 · <span id="source-line"></span>
 </footer>
+</div>
 <script src="js/zip.js"></script>
 <script src="js/engine.js"></script>
-<script src="js/render.js"></script>
-<script src="js/app.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/intel.js"></script>
+<script src="js/creative.js"></script>
+<script src="js/render3.js"></script>
+<script src="js/app3.js"></script>
 </body>
 </html>
