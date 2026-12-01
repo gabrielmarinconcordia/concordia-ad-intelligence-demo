@@ -1,0 +1,6 @@
+/* Tipografías públicas con licencia SIL OFL 1.1 (ver fonts/LICENCIAS.txt), servidas desde la distribución
+   pública @fontsource-variable en jsDelivr con versión fijada. No se copian archivos privados de 4X. */
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.2.5/files/inter-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face { font-family: "Geist Variable"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.5/files/geist-latin-wght-normal.woff2") format("woff2-variations"); }
